@@ -1,0 +1,143 @@
+[
+  {
+    "slug": "incident-room-alert",
+    "title": "The release that disappeared",
+    "summary": "09:14 — the editor says published. The public website says yesterday.",
+    "content": "## You are on call\n\nYour team published release notes in Whiz five minutes ago. The custom website still shows the previous release. The API is healthy. No customer data is at risk, but launch is waiting.\n\n**Your objective:** find why the headless frontend has not refreshed.\n\nChoose an investigation. Every screen is a Whiz post; the choices below come from its JSON metadata.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-20T10:00:00Z",
+    "tags": ["starter-incident-room", "simulation"],
+    "metadata": {
+      "starter": "incident-room",
+      "start": true,
+      "stage": "Alert",
+      "choices": [
+        {
+          "label": "Inspect the content API",
+          "slug": "incident-room-api"
+        },
+        {
+          "label": "Inspect the deployment pipeline",
+          "slug": "incident-room-pipeline"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "incident-room-api",
+    "title": "The content is there",
+    "summary": "09:17 — published content appears in an authenticated API response.",
+    "content": "## Evidence / content API\n\n```json\n{\n  \"slug\": \"release-204\",\n  \"status\": \"published\",\n  \"metadata\": { \"version\": \"2.0.4\" }\n}\n```\n\nThe latest post is published and returned by the API. The website is statically generated, so a healthy API alone does not refresh its deployed HTML.\n\nThere is no reason to republish the article yet.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-20T10:00:00Z",
+    "tags": ["starter-incident-room", "simulation"],
+    "metadata": {
+      "starter": "incident-room",
+      "stage": "Evidence",
+      "choices": [
+        {
+          "label": "Follow the deployment trigger",
+          "slug": "incident-room-pipeline"
+        },
+        {
+          "label": "Change the article to a draft and republish",
+          "slug": "incident-room-retry"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "incident-room-pipeline",
+    "title": "A webhook was rejected",
+    "summary": "09:20 — delivery arrived, but signature verification returned 401.",
+    "content": "## Evidence / delivery log\n\n```text\nPOST /hooks/whiz   → 401\nX-Whiz-Event: post.updated\nHandler: signature mismatch\nLast successful deployment: yesterday 16:42\n```\n\nThe receiver calls `request.json()` and then signs `JSON.stringify(payload)`. Whiz signs the original request bytes, prefixed by its timestamp and a dot.\n\nWhitespace and serialization can change those bytes. What should the receiver verify?",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-20T10:00:00Z",
+    "tags": ["starter-incident-room", "simulation"],
+    "metadata": {
+      "starter": "incident-room",
+      "stage": "Diagnosis",
+      "choices": [
+        {
+          "label": "Verify timestamp + dot + the raw request body",
+          "slug": "incident-room-resolved"
+        },
+        {
+          "label": "Disable signature verification to unblock launch",
+          "slug": "incident-room-unsafe"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "incident-room-retry",
+    "title": "The same failure, twice",
+    "summary": "09:23 — another update triggered another rejected delivery.",
+    "content": "## Repeating a write did not fix the reader\n\nRepublishing changed content, but did not repair the deployment trigger. The same signature mismatch remains in the receiver logs.\n\nReturn to the pipeline evidence. This time, follow the boundary between the delivery and the build.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-20T10:00:00Z",
+    "tags": ["starter-incident-room", "simulation"],
+    "metadata": {
+      "starter": "incident-room",
+      "stage": "Detour",
+      "choices": [
+        {
+          "label": "Inspect the rejected webhook",
+          "slug": "incident-room-pipeline"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "incident-room-unsafe",
+    "title": "A shortcut with a cost",
+    "summary": "09:24 — an unsigned request should not be able to trigger your deployments.",
+    "content": "## Keep the receiver authenticated\n\nRemoving signature verification lets anyone who discovers the endpoint trigger builds. That is not necessary to solve this incident.\n\nVerify the HMAC over the timestamp and raw body, reject stale timestamps, and deduplicate delivery IDs. Then trigger the build through a secret stored on the receiver.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-20T10:00:00Z",
+    "tags": ["starter-incident-room", "simulation"],
+    "metadata": {
+      "starter": "incident-room",
+      "stage": "Detour",
+      "choices": [
+        {
+          "label": "Return and fix the signature calculation",
+          "slug": "incident-room-pipeline"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "incident-room-resolved",
+    "title": "Launch is back on",
+    "summary": "09:28 — signature verified, build triggered, new release visible.",
+    "content": "## Incident resolved\n\nThe receiver now verifies the original bytes:\n\n```text\nHMAC-SHA256(secret, timestamp + \".\" + raw_body)\n```\n\nAfter fixing the handler, the team sends a test delivery, rebuilds the frontend, and confirms the new release is visible.\n\n### Debrief\n\n- Whiz publishing and frontend deployment are separate steps.\n- A content webhook can connect those steps.\n- Signing depends on exact bytes, not equivalent JSON.\n- A test delivery checks your receiver; a content update checks the full workflow.\n\nThis is a fictional learning scenario. No infrastructure was modified. Your decisions are stored only in this browser.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-20T10:00:00Z",
+    "tags": ["starter-incident-room", "simulation"],
+    "metadata": {
+      "starter": "incident-room",
+      "stage": "Resolved",
+      "ending": true,
+      "choices": []
+    }
+  }
+]
