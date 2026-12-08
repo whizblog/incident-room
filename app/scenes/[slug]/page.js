@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { getScenes } from '../../../lib/content.mjs';
 import { renderMarkdown } from '../../../lib/markdown.mjs';
 import Trail from '../../../components/Trail';
-export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const scene = (await getScenes()).find((s) => s.slug === slug);
@@ -64,4 +63,10 @@ export default async function Scene({ params }) {
       <Trail slug={scene.slug} title={scene.title} start={start} />
     </article>
   );
+}
+
+export async function generateStaticParams() {
+  if (process.env.WHIZ_STATIC_EXPORT !== '1') return [];
+  const posts = await getScenes();
+  return posts.map((post) => ({ slug: post.slug }));
 }

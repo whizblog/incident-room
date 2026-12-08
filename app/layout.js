@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import './globals.css';
 export const metadata = {
   metadataBase: new URL(process.env.SITE_URL || 'http://localhost:3000'),
@@ -12,13 +13,19 @@ export default function RootLayout({ children }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
+        {process.env.WHIZ_STATIC_EXPORT === '1' && (
+          <aside className="demo-banner">
+            Live preview with sample content ·{' '}
+            <a href="https://whizblog.github.io/">Explore all Whiz starters</a>
+          </aside>
+        )}
         <div className="shell">
           <header className="topbar">
-            <a className="brand" href="/">
+            <Link className="brand" href="/">
               ◉ INCIDENT ROOM
-            </a>
+            </Link>
             <nav aria-label="Main">
-              <a href="/">Briefing</a>
+              <Link href="/">Briefing</Link>
               <a href="https://github.com/whizblog/incident-room">Source ↗</a>
             </nav>
           </header>

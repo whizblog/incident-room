@@ -25,7 +25,9 @@ export default function Trail({ slug, title, start }) {
     try {
       localStorage.removeItem(key);
     } catch {}
-    window.location.assign(`/scenes/${start}`);
+    window.location.assign(
+      `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/scenes/${start}/`,
+    );
   }
   return (
     <aside className="trail" aria-label="Your decision trail">
