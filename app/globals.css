@@ -1,23 +1,40 @@
 * {
   box-sizing: border-box;
 }
+:root {
+  color-scheme: light;
+  --bg: #f8f4e8;
+  --ink: #302b21;
+  --muted: #73664c;
+  --line: #d9c9a7;
+  --accent: #8f560b;
+  --panel: #fffdf6;
+  --code: #ede2c7;
+  color: var(--ink);
+  background: var(--bg);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #11191e;
+  --ink: #e9e9e4;
+  --muted: #a7b6ba;
+  --line: #3c4b50;
+  --accent: #e6b86c;
+  --panel: #17252b;
+  --code: #0c161b;
+}
 body {
   margin: 0;
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
-  background: #f7f8f5;
-  color: #17251c;
-  --ink: #17251c;
-  --muted: #69776c;
-  --accent: #215d3d;
-  --line: #d8e0d6;
-  --panel: #fff;
-  --subtle: #edf1e9;
-  --code: #e9efe5;
+  background: var(--bg);
+  color: var(--ink);
+  --subtle: var(--code);
   line-height: 1.6;
 }
+
 a {
   color: inherit;
   text-underline-offset: 4px;
@@ -141,14 +158,14 @@ button:focus-visible {
   border-radius: 7px;
   padding: 11px 18px;
   background: var(--accent);
-  color: white;
+  color: var(--button-ink);
   text-decoration: none;
   font-size: 14px;
   font-weight: 550;
 }
 .button:hover {
   filter: brightness(1.1);
-  color: white;
+  color: var(--button-ink);
 }
 .secondary {
   background: transparent;
@@ -351,23 +368,9 @@ footer {
   padding: 5px 11px;
   display: inline-block;
 }
-.incident-room {
-  background: #11191e;
-  color: #e9e9e4;
-  --ink: #e9e9e4;
-  --muted: #a7b6ba;
-  --accent: #d9ab64;
-  --line: #34434a;
-  --panel: #18242b;
-  --subtle: #1c2d34;
-  --code: #0d161c;
-}
 .incident-room .brand {
   font-family: ui-monospace, monospace;
   font-size: 18px;
-}
-.incident-room .button {
-  color: #11191e;
 }
 .incident-room .secondary {
   color: var(--accent);
@@ -539,4 +542,183 @@ footer {
   background: var(--subtle);
   border-bottom: 1px solid var(--line);
   color: var(--muted);
+}
+
+:root {
+  --button-ink: #fff;
+}
+:root[data-theme='dark'] {
+  --button-ink: #211635;
+}
+.topbar nav {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  flex-shrink: 0;
+}
+.theme-switch button {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font:
+    500 14px/1.4 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.theme-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.theme-switch button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .topbar nav {
+    width: 100%;
+    gap: 16px;
+  }
+  .theme-switch {
+    margin-left: auto;
+  }
+}
+
+:root {
+  --button-ink: #fffaf0;
+}
+:root[data-theme='dark'] {
+  --button-ink: #172126;
+}
+.incident-room {
+  --grid: color-mix(in srgb, var(--line) 32%, transparent);
+}
+.incident-room .shell {
+  max-width: 1280px;
+}
+.incident-room .brand {
+  font:
+    700 18px ui-monospace,
+    monospace;
+  letter-spacing: -0.7px;
+}
+.incident-room .hero {
+  max-width: none;
+  padding: 60px 0 45px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 32px;
+}
+.incident-room .hero h1 {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: clamp(34px, 4.8vw, 62px);
+  letter-spacing: -2.8px;
+  font-weight: 600;
+}
+.incident-room .hero .eyebrow {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  background: var(--subtle);
+  font-size: 12px;
+}
+.incident-room .stats {
+  font-size: 13px;
+}
+.incident-room .incident-brief {
+  border-radius: 2px;
+  border-left: 4px solid var(--accent);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.incident-room .incident-brief h2 {
+  font:
+    650 15px ui-monospace,
+    monospace;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 17px;
+  letter-spacing: 1px;
+}
+.incident-room .incident-brief dl {
+  font-size: 13px;
+}
+.incident-room .button,
+.incident-room .choice,
+.incident-room .theme-switch,
+.incident-room .theme-switch button,
+.incident-room .pill {
+  border-radius: 2px;
+}
+.incident-room .button {
+  font-family: ui-monospace, monospace;
+  font-size: 14px;
+}
+.incident-room .secondary {
+  background: transparent;
+  color: var(--accent);
+}
+.incident-room .scene-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 45px;
+  align-items: start;
+  margin: 50px 0;
+}
+.incident-room .scene {
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+}
+.incident-room .scene h1 {
+  font-family: ui-monospace, monospace;
+  font-size: clamp(32px, 4vw, 46px);
+}
+.incident-room .scene-layout > .trail {
+  position: sticky;
+  top: 24px;
+  margin: 0;
+  border-radius: 2px;
+  border-top: 3px solid var(--accent);
+  background: var(--panel);
+  padding: 25px;
+  font-size: 14px;
+}
+.incident-room .trail .eyebrow {
+  font-size: 12px;
+}
+.incident-room .trail button {
+  font-size: 14px;
+}
+.incident-room .choice {
+  border-left: 3px solid var(--accent);
+  padding: 20px 24px;
+}
+@media (max-width: 850px) {
+  .incident-room .scene-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .incident-room .scene-layout > .trail {
+    position: static;
+  }
+  .incident-room .hero h1 {
+    letter-spacing: -1.7px;
+  }
 }

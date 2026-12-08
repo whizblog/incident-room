@@ -15,53 +15,55 @@ export default async function Scene({ params }) {
   if (!scene) notFound();
   const start = scenes.find((s) => s.metadata.start === true).slug;
   return (
-    <article className="scene">
-      <Link className="eyebrow" href="/">
-        ← Incident briefing
-      </Link>
-      <div style={{ marginTop: 28 }}>
-        <span className="pill">{scene.metadata.stage}</span>
-      </div>
-      <h1>{scene.title}</h1>
-      <p className="dek">{scene.summary}</p>
-      <div
-        className="prose"
-        dangerouslySetInnerHTML={{ __html: renderMarkdown(scene.content) }}
-      />
-      {scene.metadata.choices.length > 0 && (
-        <section aria-label="Choose your next action">
-          <h2 className="eyebrow" style={{ marginTop: 40 }}>
-            Your next move
-          </h2>
-          <div className="choices">
-            {scene.metadata.choices.map((choice) => (
-              <Link
-                key={choice.slug}
-                className="choice"
-                href={`/scenes/${choice.slug}`}
-              >
-                {choice.label}
-                <span aria-hidden="true">→</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-      {scene.metadata.ending && (
-        <div className="actions">
-          <Link className="button" href="/">
-            Back to the briefing
-          </Link>
-          <a
-            className="button secondary"
-            href="https://github.com/whizblog/incident-room"
-          >
-            Build your own scenario ↗
-          </a>
+    <div className="scene-layout">
+      <article className="scene">
+        <Link className="eyebrow" href="/">
+          ← Incident briefing
+        </Link>
+        <div style={{ marginTop: 28 }}>
+          <span className="pill">{scene.metadata.stage}</span>
         </div>
-      )}
+        <h1>{scene.title}</h1>
+        <p className="dek">{scene.summary}</p>
+        <div
+          className="prose"
+          dangerouslySetInnerHTML={{ __html: renderMarkdown(scene.content) }}
+        />
+        {scene.metadata.choices.length > 0 && (
+          <section aria-label="Choose your next action">
+            <h2 className="eyebrow" style={{ marginTop: 40 }}>
+              Your next move
+            </h2>
+            <div className="choices">
+              {scene.metadata.choices.map((choice) => (
+                <Link
+                  key={choice.slug}
+                  className="choice"
+                  href={`/scenes/${choice.slug}`}
+                >
+                  {choice.label}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+        {scene.metadata.ending && (
+          <div className="actions">
+            <Link className="button" href="/">
+              Back to the briefing
+            </Link>
+            <a
+              className="button secondary"
+              href="https://github.com/whizblog/incident-room"
+            >
+              Build your own scenario ↗
+            </a>
+          </div>
+        )}
+      </article>
       <Trail slug={scene.slug} title={scene.title} start={start} />
-    </article>
+    </div>
   );
 }
 

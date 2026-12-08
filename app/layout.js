@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import './globals.css';
+import ThemeSwitch from '../components/ThemeSwitch';
 export const metadata = {
   metadataBase: new URL(process.env.SITE_URL || 'http://localhost:3000'),
   title: { default: 'Incident Room', template: '%s · Incident Room' },
@@ -8,7 +9,13 @@ export const metadata = {
 };
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light" suppressHydrationWarning>
+      <head>
+        <script
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/theme.js`}
+          data-theme-key="whiz-theme:incident-room"
+        ></script>
+      </head>
       <body className="incident-room">
         <a className="skip" href="#main">
           Skip to content
@@ -26,7 +33,8 @@ export default function RootLayout({ children }) {
             </Link>
             <nav aria-label="Main">
               <Link href="/">Briefing</Link>
-              <a href="https://github.com/whizblog/incident-room">Source ↗</a>
+              <a href="https://github.com/whizblog/incident-room">Source</a>
+              <ThemeSwitch />
             </nav>
           </header>
           <main id="main">{children}</main>
