@@ -722,3 +722,70 @@ footer {
     letter-spacing: -1.7px;
   }
 }
+
+/* Start inside the incident */
+.incident-room .shell {
+  max-width: 1500px;
+}
+.incident-strip {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-block: 1px solid var(--line);
+  font: 14px ui-monospace;
+  background: var(--panel);
+}
+.incident-room .scene-layout {
+  padding-top: 0;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+.incident-room .scene {
+  padding: 30px;
+  border-right: 1px solid var(--line);
+}
+.incident-room .scene h1 {
+  font-size: 2.1rem;
+  max-width: 850px;
+}
+.incident-room .trail {
+  border: 0;
+  position: static;
+  border-radius: 0;
+  background: var(--code);
+  padding: 25px;
+}
+.scratchpad {
+  display: grid;
+  gap: 10px;
+  margin-block: 25px;
+  font: 14px ui-monospace;
+}
+.scratchpad textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 12px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font: 15px/1.6 ui-monospace;
+}
+.trail li {
+  padding-block: 8px;
+}
+.trail a {
+  text-decoration: none;
+}
+.incident-room .topbar {
+  padding-block: 15px;
+}
+@media (max-width: 800px) {
+  .incident-room .scene-layout {
+    grid-template-columns: 1fr;
+  }
+  .incident-room .scene {
+    padding: 20px 0;
+    border: 0;
+  }
+}
